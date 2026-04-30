@@ -15,9 +15,8 @@ function App() {
         const intializeAuth = async () => {
 
             try {
-                console.log("AccessToken이 만료됨!")
 
-                const response = await fetch("http://localhost:10000/api/members/me", {
+                const response = await fetch("http://localhost:10000/private/api/members/me", {
                     credentials: "include"
                 })
     
@@ -33,7 +32,6 @@ function App() {
             } catch (err) {
                 // accessToken이 만료
                 try {
-					console.log(err) 
 					// 한 번 더 refresh 토큰과 accessToken을 백엔드로 보내서 accessToken 재발급
                     const response = await fetch("http://localhost:10000/api/auth/refresh", {
                         method: "POST",
@@ -41,7 +39,7 @@ function App() {
                     })
                     
                     if(!response.ok) throw new Error("Refresh Token Expired");
-                    const meReponse = await fetch("http://localhost:10000/api/members/me", {
+                    const meReponse = await fetch("http://localhost:10000/private/api/members/me", {
                         credentials: "include"
                     })
 
@@ -64,7 +62,6 @@ function App() {
         intializeAuth()
     } , [isAuthenticated])
 
-    console.log(member)
 
     return (
         <RouterProvider router={router} />
